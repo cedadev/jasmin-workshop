@@ -11,25 +11,27 @@
 
 [runtime]
     [[root]]
-        # This is applied before every task
-        pre-script="""set -eu"""
         execution time limit = PT5M
         platform = lotus # See options via `cylc config --platforms`, e.g. `localhost`, `lotus`
         [[[directives]]]
             --partition = standard
             --qos = workshop
             --account = workshop
-            --time = 05:00
     [[initialise]]
-        script = """echo 'do something'"""
+        script = echo 'do something'
     [[step1]]
-        script = """echo 'set something'
-echo 'cd somewhere/'
-echo 'run something'"""
+        script = """
+            echo 'set something'
+            echo 'run something'
+        """
     [[batch<counter>]]
-        script = """echo 'do something'
-echo 'run something with counter variable: ${CYLC_TASK_PARAM_counter}'
-expr 100 + ${CYLC_TASK_PARAM_counter}  # EXAMPLE: evaluate 100 + counter value"""
+        script = """
+            echo 'do something'
+            echo 'run something with counter variable: ${CYLC_TASK_PARAM_counter}'
+            expr 100 + ${CYLC_TASK_PARAM_counter}  # EXAMPLE: evaluate 100 + counter value
+        """
     [[finish]]
-        script = """echo 'to sum up'
-echo 'Do final thing'"""
+        script = """
+            echo 'to sum up'
+            echo 'Do final thing'
+        """

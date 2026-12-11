@@ -383,7 +383,7 @@ You can opt to view the specific job logs by selecting the `JOB` tab instead of 
 
 > 3. *Have any files been accidentally left on the system?* (e.g. in: `/tmp/` etc)
 
-  * Running a Cylc workflow will copy your workflow to a "run workflow directory" under:
+  * Install a Cylc workflow will copy your workflow source into a Cylc "[run directory](https://cylc.github.io/cylc-doc/stable/html/glossary.html#term-run-directory)" under:
   
         $HOME/cylc-run/<WORKFLOW>/runN/
 
@@ -391,7 +391,7 @@ You can opt to view the specific job logs by selecting the `JOB` tab instead of 
     Please check that you are not writing big files to that the directory and monitor the size 
     of the outputs.
 
-> 4. Tidy up your run workflow directory (i.e. logs and task directories)
+> 4. Tidy up your workflow run directory (i.e. logs and task directories)
 
   * You can tell Cylc to tidy up (clear out) any logs and task directories by using the command:
   
@@ -406,7 +406,7 @@ You can opt to view the specific job logs by selecting the `JOB` tab instead of 
   
       ```
       cylc graph '<WORKFLOW>'
-      # Where <WORKFLOW> is the name of the workflow directory
+      # Where <WORKFLOW> is the name of the workflow run directory
       ```
 
     * NOTE: this will only open and visualise the workflow graph in a browser and will not run the workflow.
