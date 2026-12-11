@@ -2,31 +2,50 @@
 
 ## To run the workflow
 
-`cylc validate .`
-`cylc install .`
-`cylc play workshop-workflow`
+```bash
+# validate the Cylc workflow configuration
+cylc validate .
+
+# install it into ~/cylc-run
+cylc install .
+
+# run the workflow
+cylc play workshop-workflow
+```
+
+Or `cylc vip .` for short.
 
 ## To stop the workflow (if failed/still running)
 
-`cylc stop workshop-workflow`
+<dl>
+  <dt><code>cylc stop workshop-workflow</code></dt>
+  <dd>Wait for submitted/running tasks to complete, then shutdown.</dd>
+</dl>
+<dl>
+  <dt><code>cylc stop workshop-workflow --kill</code></dt>
+  <dd>Kill submitted/running tasks, then shutdown.</dd>
+</dl>
+<dl>
+  <dt><code>cylc stop workshop-workflow --now</code></dt>
+  <dd>Leave submitted/running tasks running, then shutdown.</dd>
+</dl>
 
 ## To clean out the workflow working directory
 
 `cylc clean workshop-workflow`
 
-This can be required before re-running.
-
 ## Working directory
 
-When Cylc runs the workflow it has a working directory where the workflow is run.
-This is referenced in the `flow.cylc` file with the environment variable
-`$CYLC_WORKFLOW_RUN_DIR`.
-
-By default this will be under:
+When Cylc installs the workflow it creates a
+[run directory](https://cylc.github.io/cylc-doc/stable/html/glossary.html#term-run-directory)
+in `~/cylc-run` where files will be created when the workflow is run.
 
 ```
 $HOME/cylc-run/<workflow_name>/runN/
 ```
+
+This can be referenced in the `flow.cylc` file with the environment variable
+`$CYLC_WORKFLOW_RUN_DIR`.
 
 ### Working directory for Workshop example workflow
 
@@ -55,42 +74,13 @@ display $HOME/cylc-run/workshop-workflow/runN/outputs/annual-max-temp-time-serie
 
 ## Additional Cylc commands
 
-### Stopping a workflow that is running
-
-Note: In our example workflow, named 'workshop-workflow', you would change the value of '<WORKFLOW>' to
-'workshop-workflow' in the following commands.
-
-If you need to stop the workflow you can use:
-
-```
-cylc stop '<WORKFLOW>'
-```
-
-The `cylc stop` command may not stop the workflow immediately - because it will wait for submitted
-and running tasks to complete.
-
-To kill the submitted and running tasks before stopping the workflow, use:
-
-```
-cylc stop --kill '<WORKFLOW>'
-```
-
-To stop the workflow regardless of submitted and running tasks (shut down immediately, leave active tasks alone), use:
-
-```
-cylc stop --now '<WORKFLOW>'
-```
-
 ### Viewing the workflow graph of the workflow
 
-To view the workflow graph of your workflow _without_ running it, use:
+To view the workflow graph of your workflow, run:
 
 ```
-cylc install
-cylc graph workshop-workflow
+cylc graph .
 ```
-
-NOTE: `cylc install` only installs the workflow. This will not run the workflow until `cylc play` is run.
 
 
 ### Viewing available platform options on the system
